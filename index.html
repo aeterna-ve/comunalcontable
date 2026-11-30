@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ComunalContable | Gestión Financiera Comunitaria</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Cinta Tricolor Alusiva a Venezuela -->
+    <div class="tricolor-bar" aria-hidden="true">
+        <span class="band-yellow"></span>
+        <span class="band-blue"></span>
+        <span class="band-red"></span>
+    </div>
+
+    <header class="main-header">
+        <div class="container header-content">
+            <div class="brand">
+                <div class="brand-title-row">
+                    <span class="stars-emblem" title="República Bolivariana de Venezuela">★ ★ ★ ★ ★ ★ ★ ★</span>
+                    <h1>ComunalContable</h1>
+                </div>
+                <p>Gestión Financiera Comunitaria • República Bolivariana de Venezuela</p>
+            </div>
+            <nav aria-label="Navegación principal">
+                <ul class="nav-links">
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#registro">Libro Diario</a></li>
+                    <li><a href="#guia">Guía Básica</a></li>
+                    <li><a href="#practicas">Rendición de Cuentas</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- SECCIÓN 1: INICIO -->
+        <section id="inicio" class="card hero-section reveal">
+            <div class="hero-top">
+                <span class="badge">🇻🇪 Ley Orgánica de los Consejos Comunales (LOCC)</span>
+            </div>
+            <h2>Contabilidad Comunitaria Clara y Transparente</h2>
+            <p>
+                <strong>ComunalContable</strong> es una herramienta digital diseñada para apoyar a los voceros y voceras de la <strong>Unidad Administrativa y Financiera Comunitaria</strong> y de la <strong>Unidad de Contraloría Social</strong>.
+            </p>
+            <p>
+                Funciona como un borrador inteligente y respaldo organizado antes de asentar las operaciones en los <strong>Libros Contables Físicos</strong> (Libro Diario, Libro Mayor e Inventario) que se llevan a mano en cada comunidad.
+            </p>
+
+            <div class="summary-grid" aria-label="Resumen de saldos">
+                <div class="summary-box income">
+                    <span class="label">Total Ingresos (Bs.)</span>
+                    <strong id="total-ingresos">0,00</strong>
+                </div>
+                <div class="summary-box expense">
+                    <span class="label">Total Egresos (Bs.)</span>
+                    <strong id="total-egresos">0,00</strong>
+                </div>
+                <div class="summary-box balance">
+                    <span class="label">Saldo Disponible (Bs.)</span>
+                    <strong id="saldo-actual">0,00</strong>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: MÓDULO DE REGISTRO DE INGRESOS Y EGRESOS -->
+        <section id="registro" class="card reveal">
+            <div class="section-header">
+                <h2>Módulo de Registro de Ingresos y Egresos</h2>
+                <p>Anota cada movimiento financiero de forma cronológica. Todo registro debe contar con su soporte físico (factura, recibo, transferencia o acta de asamblea).</p>
+            </div>
+
+            <div class="info-banner">
+                <strong>¿Por qué es obligatorio cada dato?</strong>
+                <ul>
+                    <li><strong>Fecha y N° de Comprobante:</strong> Garantizan el orden cronológico exigido por la Contraloría Social y evitan duplicidad de pagos.</li>
+                    <li><strong>Tipo de Fondo:</strong> En Venezuela, los recursos aprobados para un proyecto (ej. agua, electricidad o vialidad) <em>no pueden desviarse</em> para gastos administrativos sin aprobación de la Asamblea de Ciudadanos y Ciudadanas.</li>
+                </ul>
+            </div>
+
+            <form id="form-movimiento" class="ledger-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="fecha">Fecha de Operación *</label>
+                        <input type="date" id="fecha" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tipo">Tipo de Movimiento *</label>
+                        <select id="tipo" required>
+                            <option value="ingreso">Ingreso (Entrada de dinero)</option>
+                            <option value="egreso">Egreso (Salida / Gasto)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="categoria">Clasificación del Fondo *</label>
+                        <select id="categoria" required>
+                            <optgroup label="Ingresos">
+                                <option value="Financiamiento Público (CFG / FONDEMI / Alcaldía)">Financiamiento Público (CFG / FONDEMI / Alcaldía)</option>
+                                <option value="Aportes Comunitarios / Autogestión">Aportes Comunitarios / Autogestión</option>
+                                <option value="Donaciones">Donaciones</option>
+                            </optgroup>
+                            <optgroup label="Egresos">
+                                <option value="Ejecución de Proyecto Comunitario">Ejecución de Proyecto Comunitario</option>
+                                <option value="Gastos Operativos y Papelería">Gastos Operativos y Papelería</option>
+                                <option value="Ayudas Sociales (Aprobadas en Asamblea)">Ayudas Sociales (Aprobadas en Asamblea)</option>
+                                <option value="Comisiones Bancarias">Comisiones Bancarias</option>
+                            </optgroup>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="comprobante">N° Soporte / Referencia *</label>
+                        <input type="text" id="comprobante" placeholder="Ej. Fact-0045 o Ref-8821" required>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="concepto">Descripción / Concepto Detallado *</label>
+                        <input type="text" id="concepto" placeholder="Ej. Compra de 10 sacos de cemento según presupuesto aprobado" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="monto">Monto en Bolívares (Bs.) *</label>
+                        <input type="number" id="monto" step="0.01" min="0.01" placeholder="0.00" required>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Registrar Movimiento</button>
+                    <button type="button" id="btn-exportar" class="btn btn-secondary">Descargar Respaldo (CSV)</button>
+                </div>
+            </form>
+
+            <div class="table-wrapper">
+                <table class="ledger-table" aria-label="Tabla de movimientos contables">
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Soporte</th>
+                            <th>Concepto y Fondo</th>
+                            <th>Tipo</th>
+                            <th class="text-right">Monto (Bs.)</th>
+                            <th class="text-center">Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lista-movimientos">
+                        <!-- Filas generadas dinámicamente por JavaScript -->
+                    </tbody>
+                </table>
+                <p id="empty-state" class="empty-msg">Aún no hay movimientos registrados. Utiliza el formulario superior para iniciar tu libro auxiliar.</p>
+            </div>
+
+            <div id="resumen-pie-tabla" class="ledger-footer-summary" aria-label="Totalización de movimientos en pantalla">
+                <div class="ledger-totals-bar">
+                    <div class="total-pill pill-income">
+                        <span>Total Ingresos:</span>
+                        <strong id="pie-total-ingresos">0,00 Bs.</strong>
+                    </div>
+                    <div class="total-pill pill-expense">
+                        <span>Total Egresos:</span>
+                        <strong id="pie-total-egresos">0,00 Bs.</strong>
+                    </div>
+                    <div class="total-pill pill-balance">
+                        <span>Saldo Neto:</span>
+                        <strong id="pie-saldo-neto">0,00 Bs.</strong>
+                    </div>
+                </div>
+
+                <div class="category-breakdown">
+                    <h3>Resumen por Fondo / Categoría</h3>
+                    <div id="desglose-categorias" class="category-grid">
+                        <p class="empty-msg">Sin movimientos para desglosar.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3: GUÍA CONTABLE BÁSICA -->
+        <section id="guia" class="card reveal">
+            <div class="section-header">
+                <h2>Guía Contable Básica para Consejos Comunales</h2>
+                <p>Conceptos esenciales explicados de forma sencilla según la normativa venezolana vigente.</p>
+            </div>
+
+            <div class="guide-grid">
+                <article class="guide-item reveal-delay-1">
+                    <h3>1. Manejo de los Fondos Comunitarios</h3>
+                    <p>
+                        Según la Ley Orgánica de los Consejos Comunales, los recursos deben administrarse en cuentas bancarias mancomunadas a nombre del Consejo Comunal (nunca en cuentas personales). Se dividen en:
+                    </p>
+                    <ul>
+                        <li><strong>Fondo de Acción Social:</strong> Destinado a atender necesidades urgentes de salud o vulnerabilidad aprobadas por la comunidad.</li>
+                        <li><strong>Fondo de Gastos Operativos:</strong> Para papelería, copias, transporte de gestiones y mantenimiento mínimo de la oficina comunal.</li>
+                        <li><strong>Fondo de Proyectos:</strong> Dinero exclusivo para obras o servicios financiados por el Estado (ej. Consejo Federal de Gobierno).</li>
+                    </ul>
+                </article>
+
+                <article class="guide-item reveal-delay-2">
+                    <h3>2. ¿Cómo pasar esto al Libro Físico?</h3>
+                    <p>
+                        Todo Consejo Comunal debe llevar tres libros foliados y sellados:
+                    </p>
+                    <ul>
+                        <li><strong>Libro Diario:</strong> Aquí copias exactamente lo que registras en esta aplicación, día por día, sin dejar líneas en blanco.</li>
+                        <li><strong>Libro Mayor:</strong> Agrupa los movimientos por cada cuenta o proyecto para saber cuánto dinero queda en cada fondo específico.</li>
+                        <li><strong>Libro de Inventario:</strong> Lista de bienes adquiridos (herramientas, computadoras, sillas, bombas de agua) que son propiedad de la comunidad.</li>
+                    </ul>
+                </article>
+
+                <article class="guide-item reveal-delay-3">
+                    <h3>3. Requisitos de una Factura Válida (SENIAT)</h3>
+                    <p>
+                        Para que un gasto sea aceptado por la Contraloría Social y entes financiadores, el soporte debe cumplir con:
+                    </p>
+                    <ul>
+                        <li>Estar emitida a nombre del <strong>Consejo Comunal</strong> con su número de <strong>RIF</strong> (nunca a nombre de un vocero).</li>
+                        <li>Contener fecha, número de control, descripción clara de los productos y montos legibles.</li>
+                        <li>Si es una compra informal o transporte local sin factura fiscal, elaborar un <strong>Recibo de Pago Interno</strong> firmado por quien recibe el dinero (con copia de cédula) y avalado por dos voceros.</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 4: CONSEJOS Y BUENAS PRÁCTICAS -->
+        <section id="practicas" class="card reveal">
+            <div class="section-header">
+                <h2>Consejos y Buenas Prácticas de Transparencia</h2>
+                <p>Claves para proteger la gestión de los voceros y fortalecer la confianza de los vecinos.</p>
+            </div>
+
+            <div class="practices-list">
+                <div class="practice-card">
+                    <div class="practice-number">01</div>
+                    <div>
+                        <h4>Archivo de Soportes por Carpetas</h4>
+                        <p>Organiza carpetas físicas separadas por mes o por proyecto. Engrape cada factura junto con el comprobante de transferencia bancaria o pago móvil y la nota de entrega del material.</p>
+                    </div>
+                </div>
+
+                <div class="practice-card">
+                    <div class="practice-number">02</div>
+                    <div>
+                        <h4>Conciliación Bancaria Mensual</h4>
+                        <p>Al finalizar cada mes, descarga el estado de cuenta del banco y compáralo línea por línea con tu saldo en <em>ComunalContable</em> y el Libro Diario. Ambas cifras deben coincidir exactamente.</p>
+                    </div>
+                </div>
+
+                <div class="practice-card">
+                    <div class="practice-number">03</div>
+                    <div>
+                        <h4>Cartelera Informativa Trimestral</h4>
+                        <p>Publica un resumen impreso de ingresos, egresos y saldo en la cartelera de la comunidad cada tres meses. La transparencia preventiva respalda la memoria y cuenta anual ante la Asamblea de Ciudadanos.</p>
+                    </div>
+                </div>
+
+                <div class="practice-card">
+                    <div class="practice-number">04</div>
+                    <div>
+                        <h4>Cero Tachaduras en Libros Físicos</h4>
+                        <p>Usa esta herramienta web para verificar los cálculos antes de escribir con bolígrafo en los libros oficiales. Si cometes un error en el libro físico, nunca uses corrector líquido: anula el asiento con una nota explicativa debajo.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="tricolor-bar footer-tricolor" aria-hidden="true">
+            <span class="band-yellow"></span>
+            <span class="band-blue"></span>
+            <span class="band-red"></span>
+        </div>
+        <div class="container footer-inner">
+            <p><strong>ComunalContable</strong> • Herramienta educativa y de organización administrativa comunitaria.</p>
+            <p class="footer-credit">Desarrollado por <strong>J. Sánchez</strong> como aporte de la <strong>Universidad Nacional Experimental de la Gran Caracas (UNEXCA)</strong> para el pueblo venezolano.</p>
+            <p class="footer-note">Los datos registrados se guardan únicamente en este navegador para proteger la privacidad financiera de tu comunidad.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
